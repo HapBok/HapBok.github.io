@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "모두의창업 정보 유출: 화면에서 숨긴 정보는 정말 비공개였을까?"
+title: "최신 보안 사고 사례 분석(2) : 모두의 창업 API 정보 유출"
 nav_title: "모두의창업 API 정보 유출"
 date: 2026-11-28
 timeline_date: "2026-11-28"
@@ -112,5 +112,5 @@ API마다 공개 정책을 따로 구현했다면 일부 경로만 수정되고 
 
 ## 함께 분석한 사건
 
-- [니케 PC 런처 공급망 공격: 공식 프로그램을 실행했는데 왜 위험해졌을까?](/posts/nikke-launcher-supply-chain-incident/)
-- [Canvas LMS 침해 사고: 지원 요청 하나가 어떻게 높은 권한으로 이어졌을까?](/posts/canvas-lms-xss-incident/)
+- [최신 보안 사고 사례 분석(1) : 니케 PC 런처 공급망 공격](/posts/nikke-launcher-supply-chain-incident/)
+- [최신 보안 사고 사례 분석(3) : Canvas LMS 침해 사고](/posts/canvas-lms-xss-incident/)

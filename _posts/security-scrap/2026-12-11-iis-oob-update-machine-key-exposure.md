@@ -20,11 +20,13 @@ X 게시 시각은 **2026-12-11 04:21 KST**로 조사 시점인 11일 저녁 기
 - **X 출처:** Microsoft Security Response Center `@msftsecresponse`, **2026-12-11 04:21 KST**, [개별 게시물](https://x.com/msftsecresponse/status/2131106968961991013). 공급사 보안 대응 계정이 연결한 공식 공지와 CVE 항목을 대조했다.
 - **원문 출처:** MSRC, *Customer guidance for the out-of-band IIS security update CVE-2026-105519*, **2026-12-10 공개·같은 날짜의 수정 이력 표기**, [공식 고객 지침](https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519). 기술 조건과 수정 대상은 [MSRC CVE 항목](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519), **현재 화면 12월 11일 공개 표기**로 확인했다.
 
+> **2026-12-14 정정:** MSRC의 12월 12일 수정 지침을 확인해, 긴급 Windows 업데이트가 별도 .NET Framework 수정까지 포함한다는 기존 설명을 바로잡았다. 인증·접근 제한 조건과 서비스 거부 영향도 수정 지침에 맞춰 보완했다. [12월 13일 대상 후속 기록](https://hapbok.github.io/posts/iis-dotnet-update-scope-clarification/)에 변경 근거를 정리했다.
+
 ## 핵심 내용
 
-- **모든 IIS 설치가 같은 조건은 아니다.** MSRC는 원인을 경로 동등성 해석 오류(CWE-41)로 분류한다. 악용에는 영향받는 애플리케이션이 ASP.NET Forms 인증을 사용하고, 보호된 엔드포인트에 구성 기반 접근 제한을 적용하는 조건이 필요하다. 공격자 사전 인증이나 사용자 상호작용은 필요 없지만, 이 설정 조건 때문에 공격 복잡도는 High로 평가한다. [기술 조건](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519)
+- **영향은 인증·접근 제한 구성에 따라 달라진다.** 수정된 MSRC 지침은 ASP.NET Forms 인증 또는 URL 기반 권한 부여를 사용하는 애플리케이션에서 특정 접근 제한을 우회할 수 있다고 설명한다. 서비스 거부는 애플리케이션의 인증 방식과 무관하게 발생할 수 있다고도 명시한다. 모든 영향이 같은 설정 조건을 요구한다고 해석하지 않아야 한다. [수정된 공식 조건](https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519)
 - **접근 제한 우회 이후의 영향은 구성에 따라 달라진다.** 보호된 기능 접근·정보 노출·서비스 거부가 가능하며 최악의 경우 원격 코드 실행으로 이어질 수 있다. CVE 제목이 RCE라고 해서 모든 영향 서버에서 즉시 같은 권한의 코드 실행이 성립한다고 확대하지 않았다. [공식 영향 설명](https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519)
-- **업데이트 설치와 재시작 완료를 함께 확인해야 한다.** 공급사는 적용 가능한 Windows·.NET Framework 보안 업데이트를 안내하고, CVE FAQ는 재시작 전에는 보호가 완료되지 않는다고 명시한다. 기존 정기 업데이트를 아직 적용하지 않았다면 해당 누적 긴급 업데이트가 두 수정 묶음을 포함하므로, 반드시 패키지를 각각 따로 설치해야 한다는 뜻은 아니다. 제품·OS별 적용 패키지를 공식 표에서 확인해야 한다. [수정 대상과 FAQ](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519)
+- **Windows 업데이트와 별도 .NET 업데이트, 서버 재시작을 확인해야 한다.** 12월 10일 Windows 긴급 업데이트에는 8일 월간 Windows 수정이 포함되지만, CVE-2026-142748를 수정하는 8일 .NET Framework 업데이트는 포함되지 않는다. 두 업데이트가 적용되는 환경에서는 각각 설치해야 하며, IIS 재시작이나 애플리케이션 풀 재활용만으로는 충분하지 않다. 두 업데이트를 먼저 설치하면 한 번의 서버 재시작으로 함께 반영할 수 있다. [정정된 설치 지침](https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519)
 
 ## 공격과 방어 관점
 
